@@ -14,7 +14,7 @@ Branch: refactor/render-views (from feat/difficulty-modes at 6f947bc). Delivery:
 
 - [x] T1 (S2, S4) GameScene views and input controller. Route: delegated (Opus), parallel with T2. GameScene 1372 -> 337 lines; 10 views; commit b191614.
 - [x] T2 (S3, S4) Hud widgets. Route: delegated (Sonnet), parallel with T1. Hud 916 -> 200 lines; commit 051ee9f.
-- [ ] T3 (S4) seam check: full suite, browser smoke of levels 1-1..1-8 against the baseline build, independent verifier (Risk item 6: no test covers render). Route: inline + verifier.
+- [x] T3 (S4) seam check: full suite, browser smoke of levels 1-1..1-8 against the baseline build, independent verifier (Risk item 6: no test covers render). Route: inline + verifier.
 - [x] T4 CLAUDE.md section 8 architecture note. Route: inline.
 
 ## Log
@@ -22,3 +22,4 @@ Branch: refactor/render-views (from feat/difficulty-modes at 6f947bc). Delivery:
 - L1 (2026-11-22, user): "sí, ve haciendo el refactor, ya jugué algunos normales y los veo bn, igual mañana lo jugarán más personas"
 - L2: baseline build of 6f947bc kept at scratchpad/baseline-dist for comparison. GameScene 1372 lines (handleEvents 174, render 139), Hud 916.
 - L3: seam check after both units and merging main (62a4077): typecheck clean, 714/714 tests. Independent verifier launched (Risk item 6).
+- L4: independent verifier (baseline 6f947bc vs HEAD, code review + headless probes of 1-1..1-8, restart, pause, release, complement, tutorial gating): S2, S3, S4 pass, no blockers. Advisories: `ctx.hud` is null until the Hud is built (a view must not use it in its constructor); pnpm in a symlinked copy rewrote node_modules/.modules.yaml (reinstalled from lockfile).
